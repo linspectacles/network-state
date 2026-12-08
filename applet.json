@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "linspectacles-network-state",
+  "name": "Network State",
+  "version": "0.1.2",
+  "author": "brunonlinespace",
+  "editor": "brunonlinespace",
+  "publisher": "brunonlinespace",
+  "organization_id": "linspectacles",
+  "organization_url": "https://github.com/linspectacles/",
+  "repository": "https://github.com/linspectacles/network-state",
+  "order": 25,
+  "entrypoint": "network_state/applet.py",
+  "factory": "create_applet",
+  "standalone": "standalone.py",
+  "description": "Read-only Linux network state: interfaces, IP addresses, routing tables, policy rules, neighbours and logical link topology from iproute2 JSON/rtnetlink.",
+  "platforms": [
+    "linux"
+  ],
+  "read_only": true
+}
