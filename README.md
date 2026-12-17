@@ -4,7 +4,7 @@
 
 Network State is a standalone, read-only Linux network-state inspector for interfaces, IP addresses, routes, routing policy rules, neighbour caches and logical network-device relationships.
 
-Current release: **0.1.2**
+Current release: **0.1.3**
 
 Repository: <https://github.com/linspectacles/network-state>
 
@@ -107,7 +107,7 @@ python -m pip install PyQt6
 python3 linspectacles_network_state/standalone.py
 ```
 
-`iproute2` is a system package, not a Python dependency; on Fedora it can be installed through the distribution package manager if absent. GUI launch and data availability must be verified on the target Linux machine. Python-only source tests do not verify the graphical interface or Hub integration.
+`iproute2` is a system package, not a Python dependency; on Fedora it can be installed through the distribution package manager if absent. GUI launch and data availability must be verified on the target Linux machine. Separately maintained Python-only tests do not verify the graphical interface or Hub integration.
 
 ## LinSpectacles Hub
 
@@ -129,24 +129,14 @@ linspectacles_network_state/
     ├── _support.py
     ├── applet.py
     ├── collector.py
-    ├── icon.png
-    └── tests/
-        ├── test_network_state_collector.py
-        ├── test_qt_runtime.py
-        └── test_semantics_006.py
+    └── icon.png
 ```
 
 `applet.json` declares the portable applet identity, Hub entrypoint and repository. `network_state/collector.py` owns non-Qt data acquisition and normalisation; `network_state/applet.py` owns display and interactions. 
 
 ## Source tests
 
-The non-Qt collector tests ship with this release. From the directory containing `linspectacles_network_state/`:
-
-```bash
-python3 -m unittest discover -s linspectacles_network_state/network_state/tests -p 'test_*.py' -v
-```
-
-Collector tests use injected fixed JSON responses for normal and partial-data conditions. Cancellation tests launch a harmless local Python child process, without invoking a network-changing operation. Optional Qt tests exercise widget filtering and worker teardown with synthetic snapshots; they skip clearly when PyQt6 is not installed. Offscreen tests use synthetic snapshots and do not replace live desktop or Hub integration testing.
+Development tests are maintained separately from the distributed source. Collector tests use injected fixed JSON responses for normal and partial-data conditions. Cancellation tests launch a harmless local Python child process, without invoking a network-changing operation. Optional Qt tests exercise widget filtering and worker teardown with synthetic snapshots; they skip clearly when PyQt6 is not installed. Offscreen tests use synthetic snapshots and do not replace live desktop or Hub integration testing.
 
 ## Configuration
 

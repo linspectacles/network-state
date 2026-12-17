@@ -6,7 +6,7 @@
 
 APPLET_ID = "linspectacles-network-state"
 APPLET_NAME = "Network State"
-APPLET_VERSION = "0.1.2"
+APPLET_VERSION = "0.1.3"
 APPLET_AUTHOR = "brunonlinespace"
 APPLET_EDITOR = "brunonlinespace"
 APPLET_PUBLISHER = "brunonlinespace"
